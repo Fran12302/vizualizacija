@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 4 - Boje</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <style>
+    .axis path,
+    .axis line {
+      fill: none;
+      stroke: black;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Stupčasti graf s bojama</h2>
+
+<script>
+
+// PODACI
+var podaci = [
+  { "naziv": "Agronomski fakultet", "vrijednost": 1543 },
+  { "naziv": "Akademija dramske umjetnosti", "vrijednost": 337 },
+  { "naziv": "Akademija likovnih umjetnosti", "vrijednost": 416 },
+  { "naziv": "Akademija primijenjenih umjetnosti", "vrijednost": 288 },
+  { "naziv": "Akademija za umjetnost i kulturu", "vrijednost": 758 }
+];
+
+// DIMENZIJE
+var margin = { top: 20, right: 20, bottom: 120, left: 60 };
+var width = 800 - margin.left - margin.right;
+var height = 400 - margin.top - margin.bottom;
+
+// SVG
+var svg = d3.select("body")
+  .append("svg")
+  .attr("width", width + margin.left + margin.right)
+  .attr("height", height + margin.top + margin.bottom)
+  .append("g")
+  .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+// X skala
+var x = d3.scaleBand()
+  .domain(podaci.map(d => d.naziv))
+  .range([0, width])
+  .padding(0.2);
+
+// Y skala
+var y = d3.scaleLinear()
+  .domain([0, d3.max(podaci, d => d.vrijednost)])
+  .nice()
+  .range([height, 0]);
+
+// 🔥 ORDINALNA SKALA BOJA (10 boja)
+var color = d3.scaleOrdinal()
+  .range([
+    "red", "blue", "green", "orange", "purple",
+    "brown", "pink", "gray", "yellow", "cyan"
+  ]);
+
+// X os
+svg.append("g")
+  .attr("transform", "translate(0," + height + ")")
+  .call(d3.axisBottom(x))
+  .selectAll("text")
+  .attr("transform", "rotate(-45)")
+  .style("text-anchor", "end");
+
+// Y os
+svg.append("g")
+  .call(d3.axisLeft(y));
+
+// STUPCI (sad s bojama)
+svg.selectAll("rect")
+  .data(podaci)
+  .enter()
+  .append("rect")
+  .attr("x", d => x(d.naziv))
+  .attr("y", d => y(d.vrijednost))
+  .attr("width", x.bandwidth())
+  .attr("height", d => height - y(d.vrijednost))
+  .attr("fill", (d, i) => color(i)); // 🔥 OVDJE BOJA
+
+</script>
+
+</body>
+</html>

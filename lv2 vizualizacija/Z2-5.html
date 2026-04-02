@@ -1,0 +1,197 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 5 - Linijski graf s 3 skupa podataka</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    .axis path,
+    .axis line {
+      fill: none;
+      stroke: black;
+    }
+
+    .line {
+      fill: none;
+      stroke-width: 3;
+    }
+
+    .legend text {
+      font-size: 14px;
+      alignment-baseline: middle;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Linijski graf - tri skupa podataka</h2>
+
+<script>
+var podaci1 = [
+  { godina: 2019, vrijednost: 1543 },
+  { godina: 2020, vrijednost: 1480 },
+  { godina: 2021, vrijednost: 1420 },
+  { godina: 2022, vrijednost: 1500 },
+  { godina: 2023, vrijednost: 1543 }
+];
+
+var podaci2 = [
+  { godina: 2019, vrijednost: 337 },
+  { godina: 2020, vrijednost: 320 },
+  { godina: 2021, vrijednost: 310 },
+  { godina: 2022, vrijednost: 330 },
+  { godina: 2023, vrijednost: 337 }
+];
+
+var podaci3 = [
+  { godina: 2019, vrijednost: 758 },
+  { godina: 2020, vrijednost: 720 },
+  { godina: 2021, vrijednost: 690 },
+  { godina: 2022, vrijednost: 730 },
+  { godina: 2023, vrijednost: 758 }
+];
+
+var sviPodaci = podaci1.concat(podaci2).concat(podaci3);
+var godine = [2019, 2020, 2021, 2022, 2023];
+
+var margin = { top: 20, right: 240, bottom: 60, left: 60 };
+var width = 1000 - margin.left - margin.right;
+var height = 500 - margin.top - margin.bottom;
+
+var svg = d3.select("body")
+  .append("svg")
+  .attr("width", width + margin.left + margin.right)
+  .attr("height", height + margin.top + margin.bottom)
+  .append("g")
+  .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+var x = d3.scaleLinear()
+  .domain([2019, 2023])
+  .range([0, width]);
+
+var y = d3.scaleLinear()
+  .domain([0, d3.max(sviPodaci, function(d) { return d.vrijednost; })])
+  .nice()
+  .range([height, 0]);
+
+svg.append("g")
+  .attr("class", "axis")
+  .attr("transform", "translate(0," + height + ")")
+  .call(
+    d3.axisBottom(x)
+      .tickValues(godine)
+      .tickFormat(d3.format("d"))
+  );
+
+svg.append("g")
+  .attr("class", "axis")
+  .call(d3.axisLeft(y));
+
+var linija = d3.line()
+  .x(function(d) { return x(d.godina); })
+  .y(function(d) { return y(d.vrijednost); });
+
+svg.append("path")
+  .datum(podaci1)
+  .attr("class", "line")
+  .attr("d", linija)
+  .attr("stroke", "blue");
+
+svg.append("path")
+  .datum(podaci2)
+  .attr("class", "line")
+  .attr("d", linija)
+  .attr("stroke", "red");
+
+svg.append("path")
+  .datum(podaci3)
+  .attr("class", "line")
+  .attr("d", linija)
+  .attr("stroke", "green");
+
+svg.selectAll(".tocka1")
+  .data(podaci1)
+  .enter()
+  .append("circle")
+  .attr("cx", function(d) { return x(d.godina); })
+  .attr("cy", function(d) { return y(d.vrijednost); })
+  .attr("r", 4)
+  .attr("fill", "blue");
+
+svg.selectAll(".tocka2")
+  .data(podaci2)
+  .enter()
+  .append("circle")
+  .attr("cx", function(d) { return x(d.godina); })
+  .attr("cy", function(d) { return y(d.vrijednost); })
+  .attr("r", 4)
+  .attr("fill", "red");
+
+svg.selectAll(".tocka3")
+  .data(podaci3)
+  .enter()
+  .append("circle")
+  .attr("cx", function(d) { return x(d.godina); })
+  .attr("cy", function(d) { return y(d.vrijednost); })
+  .attr("r", 4)
+  .attr("fill", "green");
+
+svg.append("text")
+  .attr("x", width / 2)
+  .attr("y", height + 45)
+  .style("text-anchor", "middle")
+  .text("Godina");
+
+svg.append("text")
+  .attr("transform", "rotate(-90)")
+  .attr("x", -height / 2)
+  .attr("y", -40)
+  .style("text-anchor", "middle")
+  .text("Broj studenata");
+
+var legenda = svg.append("g")
+  .attr("class", "legend")
+  .attr("transform", "translate(" + (width + 20) + ",20)");
+
+legenda.append("line")
+  .attr("x1", 0)
+  .attr("x2", 30)
+  .attr("y1", 10)
+  .attr("y2", 10)
+  .attr("stroke", "blue")
+  .attr("stroke-width", 3);
+
+legenda.append("text")
+  .attr("x", 40)
+  .attr("y", 10)
+  .text("Agronomski fakultet");
+
+legenda.append("line")
+  .attr("x1", 0)
+  .attr("x2", 30)
+  .attr("y1", 40)
+  .attr("y2", 40)
+  .attr("stroke", "red")
+  .attr("stroke-width", 3);
+
+legenda.append("text")
+  .attr("x", 40)
+  .attr("y", 40)
+  .text("Akademija dramske umjetnosti");
+
+legenda.append("line")
+  .attr("x1", 0)
+  .attr("x2", 30)
+  .attr("y1", 70)
+  .attr("y2", 70)
+  .attr("stroke", "green")
+  .attr("stroke-width", 3);
+
+legenda.append("text")
+  .attr("x", 40)
+  .attr("y", 70)
+  .text("Akademija za umjetnost i kulturu");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 6 - Linijski graf s datumima</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    .axis path,
+    .axis line {
+      fill: none;
+      stroke: black;
+    }
+
+    .line {
+      fill: none;
+      stroke: blue;
+      stroke-width: 3;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Linijski graf s datumima</h2>
+
+<script>
+// Generirani podaci s datumima
+var podaci = [
+  { datum: new Date("2024-01-01"), vrijednost: 120 },
+  { datum: new Date("2024-02-01"), vrijednost: 150 },
+  { datum: new Date("2024-03-01"), vrijednost: 130 },
+  { datum: new Date("2024-04-01"), vrijednost: 170 },
+  { datum: new Date("2024-05-01"), vrijednost: 160 },
+  { datum: new Date("2024-06-01"), vrijednost: 190 }
+];
+
+var margin = { top: 20, right: 20, bottom: 60, left: 60 };
+var width = 900 - margin.left - margin.right;
+var height = 500 - margin.top - margin.bottom;
+
+var svg = d3.select("body")
+  .append("svg")
+  .attr("width", width + margin.left + margin.right)
+  .attr("height", height + margin.top + margin.bottom)
+  .append("g")
+  .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+// Vremenska skala za x-os
+var x = d3.scaleTime()
+  .domain(d3.extent(podaci, function(d) { return d.datum; }))
+  .range([0, width]);
+
+// Linearna skala za y-os
+var y = d3.scaleLinear()
+  .domain([0, d3.max(podaci, function(d) { return d.vrijednost; })])
+  .nice()
+  .range([height, 0]);
+
+// X os
+svg.append("g")
+  .attr("class", "axis")
+  .attr("transform", "translate(0," + height + ")")
+  .call(d3.axisBottom(x).ticks(6));
+
+// Y os
+svg.append("g")
+  .attr("class", "axis")
+  .call(d3.axisLeft(y));
+
+// Generator linije
+var linija = d3.line()
+  .x(function(d) { return x(d.datum); })
+  .y(function(d) { return y(d.vrijednost); });
+
+// Crtanje linije
+svg.append("path")
+  .datum(podaci)
+  .attr("class", "line")
+  .attr("d", linija);
+
+// Točke na liniji
+svg.selectAll("circle")
+  .data(podaci)
+  .enter()
+  .append("circle")
+  .attr("cx", function(d) { return x(d.datum); })
+  .attr("cy", function(d) { return y(d.vrijednost); })
+  .attr("r", 4)
+  .attr("fill", "red");
+
+// Naziv x-osi
+svg.append("text")
+  .attr("x", width / 2)
+  .attr("y", height + 45)
+  .style("text-anchor", "middle")
+  .text("Datum");
+
+// Naziv y-osi
+svg.append("text")
+  .attr("transform", "rotate(-90)")
+  .attr("x", -height / 2)
+  .attr("y", -40)
+  .style("text-anchor", "middle")
+  .text("Vrijednost");
+</script>
+
+</body>
+</html>

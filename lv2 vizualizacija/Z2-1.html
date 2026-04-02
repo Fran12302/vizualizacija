@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 1</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+<h2>Podaci o broju studenata</h2>
+
+<script>
+
+// JSON podaci (preuzeti i prilagođeni s data.gov.hr)
+var podaci = [
+  { "naziv": "Agronomski fakultet", "vrijednost": 1543 },
+  { "naziv": "Akademija dramske umjetnosti", "vrijednost": 337 },
+  { "naziv": "Akademija likovnih umjetnosti", "vrijednost": 416 },
+  { "naziv": "Akademija primijenjenih umjetnosti", "vrijednost": 288 },
+  { "naziv": "Akademija za umjetnost i kulturu", "vrijednost": 758 }
+];
+
+// ispis u konzolu
+console.log(podaci);
+
+// mali prikaz na stranici (da ne bude prazno)
+d3.select("body")
+  .append("p")
+  .text("Podaci su uspješno učitani.");
+
+</script>
+
+</body>
+</html>

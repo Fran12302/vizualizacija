@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 2 - Stupčasti graf</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+<h2>Stupčasti graf - broj studenata</h2>
+
+<script>
+
+// podaci (isti kao u zadatku 1)
+var podaci = [
+  { "naziv": "Agronomski fakultet", "vrijednost": 1543 },
+  { "naziv": "Akademija dramske umjetnosti", "vrijednost": 337 },
+  { "naziv": "Akademija likovnih umjetnosti", "vrijednost": 416 },
+  { "naziv": "Akademija primijenjenih umjetnosti", "vrijednost": 288 },
+  { "naziv": "Akademija za umjetnost i kulturu", "vrijednost": 758 }
+];
+
+// dimenzije
+var width = 800;
+var height = 400;
+
+// svg
+var svg = d3.select("body")
+  .append("svg")
+  .attr("width", width)
+  .attr("height", height)
+  .style("background-color", "lightblue");
+
+// stupci
+svg.selectAll("rect")
+  .data(podaci)
+  .enter()
+  .append("rect")
+  .attr("x", function(d, i) { return i * 140 + 60; })
+  .attr("y", function(d) { return height - d.vrijednost / 5; })
+  .attr("width", 80)
+  .attr("height", function(d) { return d.vrijednost / 5; })
+  .attr("fill", "blue");
+
+</script>
+
+</body>
+</html>
